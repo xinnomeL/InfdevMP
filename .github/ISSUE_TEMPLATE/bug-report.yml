@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a bug or crash in InfdevMP.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: input
+    id: mp-version
+    attributes:
+      label: "InfdevMP version"
+      description: Give the exact MP version from the JAR filename or the release download table. List both client and server versions if they differ.
+    validations:
+      required: true
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft build
+      description: Give the full build identifier, including any date, time, or suffix.
+    validations:
+      required: true
+  - type: dropdown
+    id: affected-side
+    attributes:
+      label: Where does the issue occur?
+      options:
+        - Client
+        - Dedicated server
+        - Both client and server
+        - Unsure
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the steps and how often it happens. Mention how many players were connected or whether it happens only in a particular world if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: crash-report
+    attributes:
+      label: Crash report or relevant log
+      description: |
+        Attach the crash report, paste the relevant error and surrounding lines, or link to a sanitized log. For server issues, include the server log or console output if available. Remove session tokens, passwords, and private server addresses before posting.
+      placeholder: Paste or attach a report, or leave this blank if no relevant log is available.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and extra context
+      description: Include your OS, Java version, launcher, and any other mods if relevant. Screenshots or a short clip can help with visual issues.
