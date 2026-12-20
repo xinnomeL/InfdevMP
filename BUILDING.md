@@ -1,6 +1,6 @@
 # Building and releasing
 
-Use PowerShell 7, Python 3.10+, and JDK 21 or later. Run these commands from the repository root. `project.json` lists the sibling repositories needed for this checkout. Keep their checkout folder names as listed there. `python tools/prepare.py` stages the shared source from those checkouts and prepares Maven libraries. Edit shared files in their own checkout, then rerun preparation before rebuilding. Use the same dependency commits for repeatable releases. For an individual Alpha or Infdev port, append `--game <build>` to download and remap the original client listed in its Prism profile. Downloads come from the launcher profile and Ornithe. Keep those files in the local build directories.
+Use PowerShell 7, Python 3.10+, and JDK 21 or later. Run these commands from the repository root. `project.json` lists the sibling repositories needed for this checkout. Keep their checkout folder names as listed there. `python tools/prepare.py` stages the shared source from those checkouts and prepares Maven libraries. Edit shared files in their own checkout, then rerun preparation before rebuilding. Use the same dependency commits for repeatable releases. For an individual Alpha or Infdev port, append `--game <build>` to download and remap the original client listed in its Prism profile. If an archive is unavailable, give `--originals <directory>` the matching JARs. Preparation checks their hashes before use.
 
 ## Build entry points
 
@@ -9,9 +9,9 @@ Use PowerShell 7, Python 3.10+, and JDK 21 or later. Run these commands from the
 | IndevMP | `./work/indev-coop/build.ps1 -GameVersion 20100223 -Release <version> -Destination ./outputs` |
 | InfdevMP | Run `work/infdev-mp/build-client.ps1` and `build-server.ps1` with `-GameVersion inf-20100630-1835 -Release <version> -Destination ./outputs`. |
 | AlphaMP | Run the same two InfdevMP scripts with `-Rewrite -GameVersion a1.2.6 -Release <version> -Destination ./outputs`. |
-| PCMP | Use the matching `work/pcmp/build-*.ps1`. For RubyDung, run `build-ruby-server.ps1` and `build-ruby-client.ps1 -Version rd-132211`. |
-| ClassicMP | `work/classic-mp/build-client.ps1` compiles the shared client. The shared server uses the PCMP RubyDung server build as its base and the selected version's profile. |
-| STMP | `./work/stmp/build.ps1` compiles the shared backend and the original Survival Test adapters. |
+| PCMP | Use the matching `work/pcmp/build-*.ps1`. For RubyDung, run `python tools/prepare.py --game rd-132211`, then `build-ruby-server.ps1` and `build-ruby-client.ps1 -Version rd-132211 -SkipPrism` from the project scripts. |
+| ClassicMP | Run `python tools/prepare.py --game c0.30_01c`, then `work/classic-mp/build-client.ps1 -Fabric work/indev-coop/build/fabric-loader-0.19.5.jar` to compile the shared client. Its server uses the PCMP RubyDung server build as a base. |
+| STMP | Run `python tools/prepare.py`, then `./work/stmp/build.ps1` to compile the backend and Survival Test adapters. |
 
 Pass `-JdkBin (Split-Path (Get-Command javac).Source)` when a script defaults to a specific JDK installation. For Classic, Survival Test and early PCMP, the original client and matching mappings may need to be placed at the paths listed in the version's build script. The scripts that assemble historical Classic/PCMP releases also use earlier release configurations as staging inputs. The checked-in `profiles/` files record those configurations as editable text.
 
@@ -19,6 +19,6 @@ For ClassicMP, use `python tools/profile-jar.py <build> client <release> <compil
 
 ## GitHub Releases
 
-Build and test the client and server for the exact game version, then package its Prism instance. For profiles supported by the generic packager, run `python tools/prism.py <build> <client.jar> <destination.zip> --legacyfix <legacyfix.jar>`. Use the original project packager where a profile needs an extra bootstrap or mapping file. When bundling LegacyFix, use the project packager to preserve its notices and accompanying source.
+Build and test the client and server for the exact game version, then package its Prism instance with `python tools/prism.py <build> <client.jar> <destination.zip>`. For RubyDung add `--bootstrap work/pcmp/build/pcmp-ruby-bootstrap.jar`. When bundling LegacyFix, pass both `--legacyfix <legacyfix.jar>` and `--legacyfix-source <legacyfix-source.zip>` to include its source and license. Use the original project packager for profiles that require local mapping files.
 
 Create a GitHub release for the mod version and attach the project's client mod JAR, dedicated server JAR, and Prism ZIP for each supported game build. Use distinct filenames with the game version and client/server role. Include the matching original game build in the release notes so server operators can provide that JAR locally. Commit the source and text profiles. Keep original Minecraft binaries, saves, and server or launcher state out of Git and release assets.

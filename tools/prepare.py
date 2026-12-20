@@ -34,6 +34,28 @@ def fetch(url, target, digest=None):
     return target
 
 
+def original_jar(asset, target, filename=None):
+    digest = asset["sha1"]
+    filename = filename or target.name
+    if args.originals:
+        supplied = args.originals / filename
+        if supplied.is_file() and not target.is_file():
+            if sha1(supplied.read_bytes()).hexdigest() != digest.lower():
+                raise SystemExit(f"The original game JAR has an unexpected checksum: {supplied}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(supplied, target)
+    urls = dict.fromkeys((asset["url"],
+                         f"https://launcher.mojang.com/v1/objects/{digest}/client.jar",
+                         f"https://files.betacraft.uk/launcher/assets/versions/{filename}"))
+    for url in urls:
+        try:
+            return fetch(url, target, digest)
+        except OSError:
+            if target.is_file():
+                raise
+    raise SystemExit(f"Could not download the archived client. Supply {filename} with --originals or place it at {target}.")
+
+
 def link_sources():
     for dependency in project["dependencies"]:
         folder = source_names[dependency]
@@ -85,7 +107,7 @@ def libraries():
     return classpath
 
 
-def games(game, classpath):
+def game_profile(game):
     config = json.loads((root / "profiles" / f"{game}.prism.json").read_text())
     minecraft = json.loads(config["patches/net.minecraft.json"])
     original = minecraft["mainJar"]["downloads"]["artifact"]
@@ -96,6 +118,11 @@ def games(game, classpath):
             if "calamus-intermediary-gen2:" in library["name"]:
                 mapping = library["name"].rsplit(":", 1)[1]
                 break
+    return original, mapping
+
+
+def games(game, classpath):
+    original, mapping = game_profile(game)
     base = work / project["source"] / "build"
     if project["name"] in {"InfdevMP", "AlphaMP"}:
         early = {"inf-20100227-1433": "", "inf-20100313": "mar13",
@@ -108,7 +135,19 @@ def games(game, classpath):
         jar = base / f"{game}.jar"
         mappings = base / f"{game}.tiny"
         classes = base / f"intermediary-{game}"
-    fetch(original["url"], jar, original["sha1"])
+        if project["name"] == "ClassicMP" and game == "c0.30_01c":
+            classes = base / "intermediary"
+        elif project["name"] == "PCMP":
+            overrides = {
+                "c0.0.15a": ("calamus.tiny", "intermediary-fixed"),
+                "c0.0.14a_08": ("calamus-14.tiny", "intermediary-14"),
+                "c0.0.12a_03": ("calamus-c0.0.12a_03.tiny", "intermediary-c0.0.12a_03"),
+                "c0.0.13a_03": ("calamus-c0.0.13a_03.tiny", "intermediary-c0.0.13a_03"),
+            }
+            if game in overrides:
+                mapping_file, class_folder = overrides[game]
+                mappings, classes = base / mapping_file, base / class_folder
+    original_jar(original, jar, f"{game}.jar")
     if mapping:
         prepare_mapping(mapping, mappings)
         if not classes.is_dir():
@@ -117,6 +156,26 @@ def games(game, classpath):
     if project["name"] in {"AlphaMP", "InfdevMP"}:
         prepare_mapping("inf-20100618", base / "port-20100618/mappings.tiny")
     print(f"Prepared {game} in {base}")
+
+
+def prepare_survival(classpath):
+    classic = work / "classic-mp" / "build"
+    build = work / "stmp" / "build"
+    for game in json.loads((root / "versions.json").read_text()):
+        original, mapping = game_profile(game)
+        dest = classic if game.startswith("c0.30") else build
+        original_jar(original, dest / f"{game}.jar")
+        if game == "c0.30-s":
+            tiny = classic / f"{game}.tiny"
+            prepare_mapping(mapping, tiny)
+            if not (build / "intermediary").is_dir():
+                subprocess.run(["java", "-cp", classpath, str(work / "Remap.java"),
+                                str(classic / f"{game}.jar"), str(build / "intermediary"), str(tiny)], check=True)
+    source = (work / "pcmp/src/coop/ClassicHover.java").read_text()
+    (classic / "ClassicHover.java").write_text(
+        source.replace("camera.yRotI", "(camera.yRot - camera.yRotO)")
+        .replace("camera.xRotI", "(camera.xRot - camera.xRotO)")
+        .replace("entity.heightOffset", "SharedClassicSession.remoteFeetOffset()"), encoding="utf-8")
 
 
 def prepare_mapping(version, tiny):
@@ -129,9 +188,13 @@ def prepare_mapping(version, tiny):
 
 parser = ArgumentParser(description=__doc__)
 parser.add_argument("--game", help="Download and remap one of this repository's documented builds")
+parser.add_argument("--originals", type=Path, help="Optional directory containing verified original game JARs")
 args = parser.parse_args()
 if project["name"] != "IndevMP" or args.game:
     link_sources()
     classpath = libraries()
-    if args.game:
+    (root / "outputs").mkdir(exist_ok=True)
+    if project["name"] == "STMP":
+        prepare_survival(classpath)
+    elif args.game:
         games(args.game, classpath)
