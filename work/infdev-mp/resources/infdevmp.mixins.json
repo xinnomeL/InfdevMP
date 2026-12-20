@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "coop.infdevmixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": ["GameHooks", "TitleHooks", "WorldHooks", "RendererHooks", "HudHooks", "PauseHooks", "DeathHooks", "SkinHooks", "FoodHooks", "ToolHooks"],
+  "injectors": {"defaultRequire": 1}
+}
+
+

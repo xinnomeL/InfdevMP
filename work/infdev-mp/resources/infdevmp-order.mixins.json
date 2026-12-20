@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "coop.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": ["ChunkOrderHooks", "ChunkRebuildOrderHooks"],
+  "injectors": {"defaultRequire": 1}
+}

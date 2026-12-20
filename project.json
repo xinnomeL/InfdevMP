@@ -1,0 +1,10 @@
+{
+  "name": "InfdevMP",
+  "source": "infdev-mp",
+  "artifact": "infdevmp",
+  "dependencies": [
+    "IndevMP",
+    "ClassicMP",
+    "PCMP"
+  ]
+}

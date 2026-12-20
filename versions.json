@@ -1,0 +1,137 @@
+{
+  "inf-20100227-1433": {
+    "client": "infdevmp-client-0.2.16-inf-20100227-1433.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100227-1433.zip",
+    "server": "infdevmp-server-0.2.13-inf-20100227-1433.jar"
+  },
+  "inf-20100313": {
+    "client": "infdevmp-client-0.2.16-inf-20100313.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100313.zip",
+    "server": "infdevmp-server-0.2.13-inf-20100313.jar"
+  },
+  "inf-20100316": {
+    "client": "infdevmp-client-0.2.16-inf-20100316.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100316.zip",
+    "server": "infdevmp-server-0.2.13-inf-20100316.jar"
+  },
+  "inf-20100320": {
+    "client": "infdevmp-client-0.2.16-inf-20100320.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100320.zip",
+    "server": "infdevmp-server-0.2.13-inf-20100320.jar"
+  },
+  "inf-20100321-1857": {
+    "client": "infdevmp-client-0.2.16-inf-20100321-1857.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100321-1857.zip",
+    "server": "infdevmp-server-0.2.13-inf-20100321-1857.jar"
+  },
+  "inf-20100325-1640": {
+    "client": "infdevmp-client-0.2.16-inf-20100325-1640.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100325-1640.zip",
+    "server": "infdevmp-server-0.2.13-inf-20100325-1640.jar"
+  },
+  "inf-20100327": {
+    "client": "infdevmp-client-0.2.16-inf-20100327.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100327.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100327.jar"
+  },
+  "inf-20100330-1611": {
+    "client": "infdevmp-client-0.2.16-inf-20100330-1611.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100330-1611.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100330-1611.jar"
+  },
+  "inf-20100413-1953": {
+    "client": "infdevmp-client-0.2.16-inf-20100413-1953.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100413-1953.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100413-1953.jar"
+  },
+  "inf-20100414": {
+    "client": "infdevmp-client-0.2.16-inf-20100414.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100414.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100414.jar"
+  },
+  "inf-20100415": {
+    "client": "infdevmp-client-0.2.16-inf-20100415.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100415.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100415.jar"
+  },
+  "inf-20100420": {
+    "client": "infdevmp-client-0.2.16-inf-20100420.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100420.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100420.jar"
+  },
+  "inf-20100607": {
+    "client": "infdevmp-client-0.2.16-inf-20100607.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100607.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100607.jar"
+  },
+  "inf-20100608": {
+    "client": "infdevmp-client-0.2.16-inf-20100608.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100608.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100608.jar"
+  },
+  "inf-20100611": {
+    "client": "infdevmp-client-0.2.16-inf-20100611.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100611.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100611.jar"
+  },
+  "inf-20100615": {
+    "client": "infdevmp-client-0.2.16-inf-20100615.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100615.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100615.jar"
+  },
+  "inf-20100616-1808": {
+    "client": "infdevmp-client-0.2.16-inf-20100616-1808.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100616-1808.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100616-1808.jar"
+  },
+  "inf-20100617-1205": {
+    "client": "infdevmp-client-0.2.16-inf-20100617-1205.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100617-1205.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100617-1205.jar"
+  },
+  "inf-20100617-1531": {
+    "client": "infdevmp-client-0.2.16-inf-20100617-1531.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100617-1531.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100617-1531.jar"
+  },
+  "inf-20100618": {
+    "client": "infdevmp-client-0.2.16-inf-20100618.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100618.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100618.jar"
+  },
+  "inf-20100624": {
+    "client": "infdevmp-client-0.2.16-inf-20100624.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100624.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100624.jar"
+  },
+  "inf-20100625-0922": {
+    "client": "infdevmp-client-0.2.16-inf-20100625-0922.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100625-0922.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100625-0922.jar"
+  },
+  "inf-20100625-1917": {
+    "client": "infdevmp-client-0.2.16-inf-20100625-1917.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100625-1917.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100625-1917.jar"
+  },
+  "inf-20100627": {
+    "client": "infdevmp-client-0.2.16-inf-20100627.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100627.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100627.jar"
+  },
+  "inf-20100629": {
+    "client": "infdevmp-client-0.2.16-inf-20100629.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100629.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100629.jar"
+  },
+  "inf-20100630-1340": {
+    "client": "infdevmp-client-0.2.16-inf-20100630-1340.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100630-1340.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100630-1340.jar"
+  },
+  "inf-20100630-1835": {
+    "client": "infdevmp-client-0.2.16-inf-20100630-1835.jar",
+    "prism": "InfdevMP-Prism-0.2.16-inf-20100630-1835.zip",
+    "server": "infdevmp-server-0.2.15-inf-20100630-1835.jar"
+  }
+}

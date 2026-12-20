@@ -1,0 +1,4 @@
+{
+  "fabric.mod.json": "{\r\n  \"schemaVersion\": 1,\r\n  \"id\": \"infdevmp\",\r\n  \"name\": \"InfdevMP\",\r\n  \"version\": \"0.2.16\",\r\n  \"environment\": \"client\",\r\n  \"mixins\": [\r\n    \"infdevmp.mixins.json\",\r\n    \"infdevmp-order.mixins.json\"\r\n  ],\r\n  \"depends\": {\r\n    \"fabricloader\": \">=0.19.5\",\r\n    \"minecraft\": [\r\n      \"0.31.20100625-0922\"\r\n    ]\r\n  }\r\n}\r\n",
+  "indevmp-build.txt": "inf-20100625-0922\r\n"
+}

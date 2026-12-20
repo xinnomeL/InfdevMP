@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "infdevmp",
+  "name": "InfdevMP",
+  "version": "0.1.4",
+  "environment": "client",
+  "mixins": ["infdevmp.mixins.json", "infdevmp-order.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ["0.31.20100227-t1433", "0.31.20100227-1433"]
+  }
+}
+
+
+
+
+
